@@ -1,0 +1,62 @@
+@charset "UTF-8";
+
+body {
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: #f9f9f9; /* 背景を淡い色に設定 */
+    margin: 0;
+    font-family: Arial, sans-serif; /* 全体のフォントを設定 */
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+    border: 2px solid #ddd; /* 枠線を追加 */
+    border-radius: 10px; /* 角を丸くする */
+    background-color: #ffffff; /* 背景を白に設定 */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* 影を追加 */
+    font-size: 16px;
+}
+
+.button-container {
+    margin-top: 10px;
+}
+
+h1 {
+    font-size: 28px;
+    color: #333; /* 見出しを落ち着いた色に設定 */
+    margin-bottom: 20px;
+}
+
+.result {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    font-size: 24px; /* 結果の文字サイズを調整 */
+}
+
+.random-number-red {
+    color: red; /* 0～30の数字を赤文字 */
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.random-number-blue {
+    color: blue; /* 31～99の数字を青文字 */
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+.random-number-gold {
+    background: linear-gradient(45deg, #FFD700, #FFA500, #FFFF00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 36px;
+    font-weight: bold;
+    margin-top: 5px;
+}

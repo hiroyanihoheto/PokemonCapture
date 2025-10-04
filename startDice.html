@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>捕獲判定</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script>
+        // フォーム送信時のバリデーション
+        function validateForm(event) {
+            const characterNameInput = document.getElementById("characterName");
+            const errorMessage = document.getElementById("error-message");
+            const characterName = characterNameInput.value.trim();
+
+            // 入力チェック
+            if (!characterName) {
+                event.preventDefault(); // フォーム送信をキャンセル
+                errorMessage.textContent = "入力をしてください";
+                characterNameInput.focus();
+            } else {
+                errorMessage.textContent = ""; // エラーメッセージをクリア
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>捕獲判定</h1>
+
+        <!-- キャラクター名の入力フォーム -->
+        <form action="/dice" method="get" onsubmit="validateForm(event)">
+            <label for="characterName">ポケモン名</label><br>
+            <input type="text" id="characterName" name="characterName" placeholder="ポケモン名を入力"><br><br>
+            <button type="submit" class="btn btn-primary">判定する！</button>
+        </form>
+<form action="/list" method="get">
+    <button type="submit">リスト</button>
+</form>
+        <!-- エラーメッセージ -->
+        <p id="error-message" style="color: red; font-weight: bold; margin-top: 10px;"></p>
+    </div>
+
+</body>
+</html>

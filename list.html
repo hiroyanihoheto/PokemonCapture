@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>リスト表示</title>
+    <meta charset="UTF-8" />
+</head>
+<body>
+<h1>リザルト集</h1>
+<!-- 戻るボタン（startDiceへ） -->
+<form action="/startDice" method="get">
+    <button type="submit">戻る</button>
+</form>
+
+<table border="1">
+    <tr>
+        <th>ポケモン名</th>
+        <th>結果</th>
+    </tr>
+    <tr th:each="result : ${results}">
+        <td th:text="${result.name}">名前</td>
+        <td th:text="${result.result}">結果</td>
+    </tr>
+</table>
+
+</body>
+</html>

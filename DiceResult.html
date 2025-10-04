@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>ダイス判定結果</title>
+    <link rel="stylesheet" type="text/css" href="/style.css">
+</head>
+<body>
+<div class="container">
+    <h1>判定結果</h1>
+
+    <!-- 再抽選（抽選済み）の表示 -->
+    <div th:if="${alreadyDrawn}">
+        <p style="font-size: 20px; color: gray;">【抽選済み】</p>
+        <p style="font-size: 24px;">
+            <span th:text="${displayName}"></span> は<br>
+           
+            <span th:classappend="${
+                storedValueNumber >= 95 ? 'random-number-gold' :
+                (storedValueNumber <= 25 ? 'random-number-red' : 'random-number-blue')
+            }" th:text="${storedValue}"></span>
+        </p>
+    </div>
+
+    <!-- 初回抽選 -->
+    <div th:unless="${alreadyDrawn}">
+        <p style="font-size: 24px;">
+            <span th:text="${displayName}"></span> の判定！
+        </p>
+        <p class="result">
+            <span th:classappend="${
+                randomNumber >= 95 ? 'random-number-gold' :
+                (randomNumber <= 25 ? 'random-number-red' : 'random-number-blue')
+            }"
+            th:text="${randomNumber}"></span>
+        </p>
+    </div>
+
+    <div class="button-container">
+        <a href="/startDice" class="btn btn-primary">もどる</a>
+    </div>
+</div>
+</body>
+</html>
